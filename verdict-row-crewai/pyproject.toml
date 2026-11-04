@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "verdict-row-crewai"
+version = "0.2.0"
+description = "CrewAI tools for the Verdict Row x402 fleet: Fleet Check sweeps plus Token Verdict, RouteVerdict and ListSmith verdict tools, paid per call in USDC on Base via a pluggable signer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Jobfile Studio" }]
+keywords = ["crewai", "x402", "base", "usdc", "agents", "fleet-check", "verdict-row"]
+dependencies = [
+    "crewai>=0.80",
+    "pydantic>=2",
+    "verdict-row-core>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/QuincyGB/verdict-row-adapters"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/verdict_row_crewai"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../verdict-row-core/src"]
+testpaths = ["tests"]
