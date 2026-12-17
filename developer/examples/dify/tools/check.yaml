@@ -1,0 +1,5 @@
+identity: {name: check_x402_endpoint, author: verdict-row, label: {en_US: Check x402 endpoint, zh_Hans: Check x402 endpoint}}
+description: {human: {en_US: "Trust/liveness check, $0.03 x402; unpaid returns 402", zh_Hans: "x402 check"}, llm: "Check one x402 resource URL before paying it."}
+parameters:
+  - {name: resource_url, type: string, required: true, label: {en_US: Resource URL, zh_Hans: Resource URL}, human_description: {en_US: Full URL, zh_Hans: Full URL}, llm_description: Full x402 resource URL, form: llm}
+extra: {python: {source: tools/check.py}}

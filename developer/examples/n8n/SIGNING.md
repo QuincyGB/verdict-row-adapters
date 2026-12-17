@@ -1,0 +1,2 @@
+# Signing — NOT proven
+Verified n8n nodes: no runtime deps (retrieved). Node built-ins lack keccak-256 (sha3-256 != keccak) so EIP-712/EIP-3009 signing was NOT proven here and no hand-rolled crypto was shipped. Scope: unverified/self-hosted, unpaid 402 probe + optional pre-signed header from user's external signer; no private key field. Verified/Cloud claim would need audited signing + n8n-node scaffold/lint/scan + provenance publish.

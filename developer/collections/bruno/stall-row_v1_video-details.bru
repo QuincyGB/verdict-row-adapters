@@ -1,0 +1,20 @@
+meta {
+  name: stall-row /v1/video-details ($0.005)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/video-details
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "video": "dQw4w9WgXcQ"
+}
+}

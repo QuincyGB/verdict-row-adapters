@@ -1,0 +1,27 @@
+meta {
+  name: list-smith /v1/fix ($0.1)
+  type: http
+}
+
+post {
+  url: https://list-smith.verdictrow.com/v1/fix
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "resource_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "sample_output": {
+    "verdict": "OK",
+    "score": 12
+  },
+  "name": "Target Thing",
+  "category": "data",
+  "mode": "compact"
+}
+}

@@ -1,0 +1,23 @@
+meta {
+  name: stall-row /v1/orchestrate ($0.1)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/orchestrate
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
+  "chain": "base",
+  "service_url": "https://token-verdict.verdictrow.com/v1/verdict",
+  "listing_url": "https://token-verdict.verdictrow.com/.well-known/x402"
+}
+}

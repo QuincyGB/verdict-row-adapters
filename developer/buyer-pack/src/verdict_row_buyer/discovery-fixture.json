@@ -1,0 +1,743 @@
+{
+  "captured_on": "2026-12-15",
+  "routes": {
+    "list-smith/v1/fix": {
+      "description": "Repair one x402 route's discovery metadata: a Bazaar extension with a full output schema inferred from your sample, a sub-500-char description with a use-when sentence, OpenAPI and well-known snippets, and paste-in snippets. Send mode 'compact' for the repaired fields only (description, extension info, changes) in a smaller response. Ships only if it passes both x402 SDK validators. Use this when your listing is hollow, invalid, or invisible. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "category": {
+            "description": "Optional category (e.g. token-risk, search, data, media, monitoring) used to phrase the description's use-when sentence.",
+            "type": "string"
+          },
+          "mode": {
+            "description": "Optional response mode, default 'full'. 'full' returns the complete package (extension with meta-schema, OpenAPI + well-known snippets, instructions). 'compact' returns the repaired fields only (description, extension info, changes) in a smaller response; the package is validated the same way in both modes.",
+            "enum": [
+              "full",
+              "compact"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "Optional display name for the generated description; derived from the URL when omitted.",
+            "type": "string"
+          },
+          "resource_url": {
+            "description": "Full URL of the x402 resource to repair, e.g. https://service.example.com/v1/endpoint",
+            "type": "string"
+          },
+          "sample_output": {
+            "description": "One real response body from the endpoint (required). The repaired output schema is inferred from this sample only \u2014 nothing is invented."
+          }
+        },
+        "required": [
+          "resource_url",
+          "sample_output"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "resource_url",
+        "graded_at",
+        "ok",
+        "failure",
+        "score_before",
+        "defects",
+        "package",
+        "notes"
+      ],
+      "price_cents_captured": "10.00",
+      "resource": "https://list-smith.verdictrow.com/v1/fix"
+    },
+    "list-smith/v1/grade": {
+      "description": "Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "resource_url": {
+            "description": "Full URL of the x402 resource to grade, e.g. https://service.example.com/v1/endpoint",
+            "type": "string"
+          },
+          "sample_output": {
+            "description": "Optional: one real response body from the endpoint. When supplied, the grade also checks it against the endpoint's published output schema."
+          }
+        },
+        "required": [
+          "resource_url"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "resource_url",
+        "graded_at",
+        "reachable",
+        "http_status",
+        "x402_valid",
+        "terms",
+        "extension_present",
+        "sdk_validation",
+        "schema_quality",
+        "defects",
+        "score",
+        "fix_available"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://list-smith.verdictrow.com/v1/grade"
+    },
+    "lock-smith/v1/approval-check": {
+      "description": "Read one Base wallet's risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender contracts flagged, with a plain risk summary and the coverage limits stated in every response. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "wallet_address": {
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "ok",
+        "service",
+        "check_version",
+        "wallet",
+        "network",
+        "verdict",
+        "summary",
+        "coverage",
+        "approvals",
+        "counts"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://lock-smith.verdictrow.com/v1/approval-check"
+    },
+    "lock-smith/v1/audit": {
+      "description": "Security-audit one x402 endpoint: eight automated, non-destructive, unpaid checks (paywall, challenge sanity, garbage/forged payment rejection, exposure surface, error hygiene, body cap, discovery consistency) with a SECURE / FINDINGS / EXPOSED verdict and a fix note per finding. Automated security checks, not a penetration test. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "endpoint_url": {
+            "description": "Full URL of the x402 endpoint (paid route) to audit, e.g. https://service.example.com/v1/endpoint",
+            "type": "string"
+          },
+          "mode": {
+            "default": "full",
+            "description": "Response mode. 'full' (default) returns every check's full detail prose. 'compact' returns the same audit with headline summaries for passing checks (findings keep full detail) \u2014 for buyers who republish or forward the response; some indexers drop samples over ~1.5 KB.",
+            "enum": [
+              "full",
+              "compact"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "endpoint_url"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "ok",
+        "service",
+        "audit_version",
+        "target",
+        "verdict",
+        "summary",
+        "terms_observed",
+        "checks",
+        "probes_used",
+        "scope_note"
+      ],
+      "price_cents_captured": "10.00",
+      "resource": "https://lock-smith.verdictrow.com/v1/audit"
+    },
+    "lock-smith/v1/contract-check": {
+      "description": "Structural risk report for one Base contract: EIP-1967 proxy implementation/admin/beacon slots, owner presence, Blockscout source-verification status, and contract age, with a plain risk summary. Reports only signals actually read on-chain or from the explorer; it does not simulate trades or audit contract logic. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "contract_address": {
+            "description": "Base contract address (0x-prefixed, 20 bytes) to assess",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "ok",
+        "service",
+        "check_version",
+        "contract",
+        "network",
+        "is_contract",
+        "verdict",
+        "summary",
+        "signals"
+      ],
+      "price_cents_captured": "10.00",
+      "resource": "https://lock-smith.verdictrow.com/v1/contract-check"
+    },
+    "lock-smith/v1/contract-watch": {
+      "description": "Watch one Base contract's mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status \u2014 the signals /v1/contract-check reads. First call stores the baseline snapshot and says so; later calls return only the deltas (implementation / admin / beacon / owner / verification changes) against it. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "contract_address": {
+            "description": "Base contract address (0x-prefixed, 20 bytes) to watch",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "ok",
+        "service",
+        "watch_version",
+        "contract",
+        "network",
+        "status",
+        "current",
+        "delta"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://lock-smith.verdictrow.com/v1/contract-watch"
+    },
+    "route-verdict/v1/check": {
+      "description": "Trust & liveness check for one x402 resource URL: live 402 probe (the probe sends no payment to the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "resource_url": {
+            "description": "Full URL of the x402 resource to audit, e.g. https://service.example.com/v1/endpoint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_url"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "resource_url",
+        "checked_at",
+        "verdict",
+        "score",
+        "reasons",
+        "liveness",
+        "terms",
+        "schema_quality",
+        "catalog",
+        "diff"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://route-verdict.verdictrow.com/v1/check"
+    },
+    "stall-row/v1/allowance-audit": {
+      "description": "Audit one Base wallet's ERC-20 approvals against a curated list of major spenders (Permit2, Uniswap, Aerodrome, aggregators): active approvals are listed and unlimited ones flagged high risk. Use this when an agent or its owner wants to know what a wallet has already authorized before it holds or moves funds. When the explorer cannot supply the held-token list, the token-dependent fields come back marked unknown rather than the call failing. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "address",
+        "tokens_held_checked",
+        "spenders_checked",
+        "active_approvals",
+        "unlimited_approvals",
+        "summary"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/allowance-audit"
+    },
+    "stall-row/v1/card-smith": {
+      "description": "Generate or grade an agent card (the /.well-known/agent-card.json an agent publishes for A2A and AgentWorld-style registries). Generate builds a structurally valid card from your fields; grade scores a supplied card and itemizes its defects. Use this when you are registering an agent and want the card right the first time. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "card": {
+            "type": "object"
+          },
+          "description": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "generate",
+              "grade"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "mode",
+        "validation"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://stall-row.verdictrow.com/v1/card-smith"
+    },
+    "stall-row/v1/company-lookup": {
+      "description": "Company Lookup \u2014 resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "query",
+        "status",
+        "confidence",
+        "company",
+        "candidates",
+        "sources",
+        "attribution",
+        "limits"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://stall-row.verdictrow.com/v1/company-lookup"
+    },
+    "stall-row/v1/counterparty-report": {
+      "description": "Counterparty Report \u2014 one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Unrun legs are marked. Use this when an agent is about to rely on a seller with no prior dealings. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "chain": {
+            "type": "string"
+          },
+          "listing_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pay_to": {
+            "type": "string"
+          },
+          "resource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pay_to"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "pay_to",
+        "generated_at",
+        "legs_ok",
+        "legs"
+      ],
+      "price_cents_captured": "10.0",
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report"
+    },
+    "stall-row/v1/gas-oracle": {
+      "description": "Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges. Handler errors unsettled.",
+      "input": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "chain",
+        "latest_block",
+        "gas_price_gwei",
+        "base_fee_gwei",
+        "trend",
+        "cheapest_window_hint"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/gas-oracle"
+    },
+    "stall-row/v1/liquidity-check": {
+      "description": "Liquidity Check \u2014 a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "token_address": {
+            "type": "string"
+          },
+          "trade_size_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "token_address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "token_address",
+        "status",
+        "source",
+        "best_pair",
+        "pairs"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://stall-row.verdictrow.com/v1/liquidity-check"
+    },
+    "stall-row/v1/page-to-markdown": {
+      "description": "Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side; a reader-proxy fallback retries pages that refuse the direct fetch (marked in-band). Private and loopback targets are refused. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "url",
+        "final_url",
+        "markdown",
+        "word_count"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown"
+    },
+    "stall-row/v1/receipt-verify": {
+      "description": "Receipt Verifier \u2014 a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone is not proof of which route was called. Unknown transactions error. Use this when someone claims they paid and you want the chain's version. Base only. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "tx_hash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tx_hash"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "tx_hash",
+        "network",
+        "payer",
+        "pay_to",
+        "amount_units",
+        "settled"
+      ],
+      "price_cents_captured": "0.200",
+      "resource": "https://stall-row.verdictrow.com/v1/receipt-verify"
+    },
+    "stall-row/v1/recheck": {
+      "description": "Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Checking the same endpoint on a schedule? POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "pack_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "watch_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "watch_id",
+        "url",
+        "kind",
+        "status",
+        "changes",
+        "current",
+        "checked_at",
+        "summary"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/recheck"
+    },
+    "stall-row/v1/repo-vitals": {
+      "description": "Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "repo",
+        "stars",
+        "forks",
+        "open_issues",
+        "archived",
+        "health_score",
+        "verdict"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/repo-vitals"
+    },
+    "stall-row/v1/sanctions-check": {
+      "description": "Sanctions Check \u2014 an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "address",
+        "status",
+        "matched",
+        "screen"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://stall-row.verdictrow.com/v1/sanctions-check"
+    },
+    "stall-row/v1/tx-decoder": {
+      "description": "Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "tx_hash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tx_hash"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "tx_hash",
+        "value_eth",
+        "status",
+        "erc20_transfers",
+        "summary"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/tx-decoder"
+    },
+    "stall-row/v1/wallet-ping": {
+      "description": "Wallet Ping \u2014 a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "address",
+        "exists",
+        "is_contract",
+        "eth_balance_wei",
+        "tx_count_band",
+        "last_activity",
+        "active"
+      ],
+      "price_cents_captured": "0.500",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-ping"
+    },
+    "stall-row/v1/wallet-verdict": {
+      "description": "A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent is deciding whether a wallet is safe to pay or to accept directions from. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "address",
+        "verdict",
+        "score",
+        "sanctions",
+        "poisoning",
+        "reasons"
+      ],
+      "price_cents_captured": "2.00",
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict"
+    },
+    "token-verdict/v1/pre-trade": {
+      "description": "Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token's market verdict, the wallet's sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode 'compact' returns the decision plus per-leg summaries. Use this when an agent is about to swap or pay and needs token + wallet + allowance risk in one call. Payable in USDC on Base or Solana. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "chain": {
+            "default": "base",
+            "description": "Chain of the token leg. Wallet/allowance legs are Base-only: supplying wallet_address requires chain base.",
+            "enum": [
+              "base",
+              "ethereum",
+              "solana"
+            ],
+            "type": "string"
+          },
+          "mode": {
+            "description": "Optional response mode, default 'full'. 'full' returns every leg in full (signals, market data, sanctions and poisoning detail). 'compact' returns the decision, the worst leg, and one summary per leg (verdict, score, headline reason) \u2014 the same computation, a smaller response.",
+            "enum": [
+              "full",
+              "compact"
+            ],
+            "type": "string"
+          },
+          "spender": {
+            "description": "Optional spender contract (Base 0x...); with wallet_address, adds the allowance leg for that spender",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token_address": {
+            "description": "Token contract address (0x...) the trade would buy or receive",
+            "type": "string"
+          },
+          "wallet_address": {
+            "description": "Optional counterparty / own wallet (Base 0x...) to check for sanctions, age, activity and poisoning signals",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "token_address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "verdict",
+        "score",
+        "legs",
+        "degraded",
+        "not_checked"
+      ],
+      "price_cents_captured": "3.00",
+      "resource": "https://token-verdict.verdictrow.com/v1/pre-trade"
+    },
+    "token-verdict/v1/verdict": {
+      "description": "Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it. Handler errors unsettled.",
+      "input": {
+        "properties": {
+          "address": {
+            "description": "Token contract address (0x...)",
+            "type": "string"
+          },
+          "chain": {
+            "default": "base",
+            "description": "Chain label: base | ethereum | solana",
+            "enum": [
+              "base",
+              "ethereum",
+              "solana"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "type": "object"
+      },
+      "method": "POST",
+      "output_required": [
+        "token",
+        "verdict",
+        "score",
+        "signals",
+        "take",
+        "market"
+      ],
+      "price_cents_captured": "2.00",
+      "resource": "https://token-verdict.verdictrow.com/v1/verdict"
+    }
+  },
+  "source": "Captured discovery dated 2026-12-15, sanitized to route description, price and input/output schemas (examples, example addresses and payment terms omitted). Prices and terms can change: re-read live discovery and the 402 challenge before paying."
+}

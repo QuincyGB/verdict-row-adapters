@@ -1,0 +1,17 @@
+name: Verdict Row x402 Guard
+author: Verdict Row
+description: Unpaid x402 402-challenge guard for CI; optional pre-signed paid recheck, off by default
+branding: {icon: shield, color: green}
+inputs:
+  url: {description: x402 resource URL, required: true}
+  paid: {description: Enable paid mode (requires payment-signature), required: false, default: "false"}
+  payment-signature: {description: Pre-signed x402 header from your signer; never a private key, required: false}
+  max-usd: {description: Spend cap note (route prices <=0.05 in this pack), required: false, default: "0.05"}
+outputs:
+  status: {description: HTTP status}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: {VR_URL: "${{ inputs.url }}", VR_PAID: "${{ inputs.paid }}", VR_SIG: "${{ inputs.payment-signature }}"}
+      run: python3 "${{ github.action_path }}/guard.py"

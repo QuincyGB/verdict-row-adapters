@@ -1,0 +1,21 @@
+meta {
+  name: stall-row /v1/liquidity-check ($0.03)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/liquidity-check
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "trade_size_usd": 1000
+}
+}

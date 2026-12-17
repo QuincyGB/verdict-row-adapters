@@ -1,0 +1,22 @@
+meta {
+  name: stall-row /v1/fleet-check ($0.03)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/fleet-check
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "origins": [
+    "https://stall-row.verdictrow.com"
+  ]
+}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "n8n-nodes-verdict-row",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "dependencies": {},
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "n8n": {
+    "nodes": [
+      "nodes/VerdictRow.node.js"
+    ],
+    "credentials": []
+  },
+  "type": "module"
+}

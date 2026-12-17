@@ -1,0 +1,20 @@
+meta {
+  name: lock-smith /v1/contract-watch ($0.03)
+  type: http
+}
+
+post {
+  url: https://lock-smith.verdictrow.com/v1/contract-watch
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "contract_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+}
+}

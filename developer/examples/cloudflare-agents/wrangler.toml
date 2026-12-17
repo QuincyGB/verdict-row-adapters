@@ -1,0 +1,4 @@
+name="verdict-row-buyer-example"
+main="src/index.ts"
+compatibility_date="2026-12-14"
+# Durable Object bindings TODO per current Agents docs; no deploy.

@@ -1,0 +1,20 @@
+meta {
+  name: stall-row /v1/receipt-verify ($0.002)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/receipt-verify
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "tx_hash": "0xeabaf4f583441a52af8ba936783aa96a13d5e71e8a0bf69d9d622076bd346c75"
+}
+}

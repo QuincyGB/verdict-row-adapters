@@ -1,0 +1,24 @@
+meta {
+  name: token-verdict /v1/pre-trade ($0.03)
+  type: http
+}
+
+post {
+  url: https://token-verdict.verdictrow.com/v1/pre-trade
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "token_address": "0x2821d96B5FC81aEC3763340b375a846a89A3Ec1b",
+  "chain": "base",
+  "wallet_address": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+  "spender": null,
+  "mode": "compact"
+}
+}

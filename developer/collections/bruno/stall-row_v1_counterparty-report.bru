@@ -1,0 +1,22 @@
+meta {
+  name: stall-row /v1/counterparty-report ($0.1)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/counterparty-report
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+  "service_url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+  "listing_url": "https://stall-row.verdictrow.com/.well-known/x402"
+}
+}

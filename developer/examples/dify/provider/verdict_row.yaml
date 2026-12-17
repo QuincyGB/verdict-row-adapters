@@ -1,0 +1,5 @@
+identity: {author: verdict-row, name: verdict-row, label: {en_US: Verdict Row, zh_Hans: Verdict Row}, icon: icon.svg}
+credentials_for_provider:
+  payment_signature: {type: secret-input, required: false, label: {en_US: "Optional pre-signed x402 payment signature", zh_Hans: "Optional payment signature"}}
+tools: [tools/check.yaml]
+extra: {python: {source: provider/verdict_row.py}}

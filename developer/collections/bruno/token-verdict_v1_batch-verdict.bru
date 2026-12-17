@@ -1,0 +1,24 @@
+meta {
+  name: token-verdict /v1/batch-verdict ($0.1)
+  type: http
+}
+
+post {
+  url: https://token-verdict.verdictrow.com/v1/batch-verdict
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "token_addresses": [
+    "0x2821d96B5FC81aEC3763340b375a846a89A3Ec1b",
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  ],
+  "mode": "compact"
+}
+}

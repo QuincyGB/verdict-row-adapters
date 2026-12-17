@@ -1,0 +1,21 @@
+meta {
+  name: token-verdict /v1/verdict ($0.02)
+  type: http
+}
+
+post {
+  url: https://token-verdict.verdictrow.com/v1/verdict
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "address": "0x2821d96B5FC81aEC3763340b375a846a89A3Ec1b",
+  "chain": "base"
+}
+}

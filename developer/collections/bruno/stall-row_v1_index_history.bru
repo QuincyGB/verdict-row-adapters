@@ -1,0 +1,21 @@
+meta {
+  name: stall-row /v1/index/history ($0.01)
+  type: http
+}
+
+post {
+  url: https://stall-row.verdictrow.com/v1/index/history
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+  PAYMENT-SIGNATURE: {{PAYMENT_SIGNATURE}}
+}
+
+body:json {
+{
+  "resource_contains": "tuski.ai",
+  "limit": 50
+}
+}
